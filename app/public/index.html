@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrailLock — Shared-Memory ATO Defense on Meko</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500;600&family=Google+Sans+Flex:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">TL</div>
+        <div>
+          <div class="brand-title">TrailLock Control Room</div>
+          <div class="brand-sub">ContextCon Theme 03 · Remember the Attacker · Shared Memory + Traces</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span id="mode-pill" class="mode-pill">
+          <span class="mode-dot"></span>
+          <span id="mode-pill-text">LOADING...</span>
+        </span>
+        <button id="refresh-btn" class="btn-pill">Refresh Data</button>
+        <button id="theme-toggle" class="btn-pill">Obsidian Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow-row">
+        <span class="badge obsidian">Meko Context Engine</span>
+        <span class="badge mono">datapack: <span id="hero-dp-name">traillock-ato-defense</span></span>
+        <span class="badge">4 Specialized Agents</span>
+        <span class="badge alert">HITL Promotion Gate</span>
+      </div>
+      <h1>One channel sees a weird login.<br />Four agents sharing one datapack stop the payout.</h1>
+      <p>
+        Credential stuffing at the login edge, WebDriver drift in device telemetry, and an urgent payout-email ticket at support look isolated on their own.
+        TrailLock wires all four agents to one governed Meko datapack with hybrid retrieval, SHA-256 evidence artifacts, human-gated collective promotion, and 2-minute decision traces.
+      </p>
+      <div class="honesty-strip">
+        <span id="honesty-banner">Loading execution mode...</span>
+        <span class="mono" id="dp-counts-strip">—</span>
+      </div>
+    </section>
+
+    <nav class="nav-tabs" aria-label="Dashboard sections">
+      <button class="tab-btn active" data-tab="overview">Overview &amp; Benchmark</button>
+      <button class="tab-btn" data-tab="memory-map">Shared Memory Graph <span class="tab-count" id="cnt-memories">0</span></button>
+      <button class="tab-btn" data-tab="promotion-gate">Promotion Gate (HITL) <span class="tab-count" id="cnt-pending">0</span></button>
+      <button class="tab-btn" data-tab="traces">Decision Traces <span class="tab-count" id="cnt-calls">0</span></button>
+      <button class="tab-btn" data-tab="gaps">Context Gaps <span class="tab-count" id="cnt-gaps">0</span></button>
+      <button class="tab-btn" data-tab="simulator">Live Simulator &amp; Cloud Switch</button>
+    </nav>
+
+    <!-- 1. OVERVIEW & BENCHMARK -->
+    <section id="panel-overview" class="panel active">
+      <div id="kpi-strip" class="kpi-grid"></div>
+
+      <div class="grid-2">
+        <div class="bento">
+          <div class="bento-head">
+            <div>
+              <h2 class="bento-title">Baseline Siloed vs. Meko Shared Memory</h2>
+              <p class="bento-desc">Deterministic 1,500-event cross-channel stream · 240 accounts · 6 campaigns · 210 benign lookalikes · seed 20261223</p>
+            </div>
+            <span class="badge mono" id="bench-runtime">—</span>
+          </div>
+          <div id="chart-recall-fp"></div>
+          <div style="height: 18px;"></div>
+          <div id="chart-tokens"></div>
+        </div>
+
+        <div class="bento">
+          <div class="bento-head">
+            <div>
+              <h2 class="bento-title">Measured Trade-offs &amp; Wave Recall</h2>
+              <p class="bento-desc">Exact numbers from benchmarks/results.json — zero cherry-picked runs</p>
+            </div>
+          </div>
+          <div id="benchmark-table-wrap" class="table-wrap"></div>
+          <div class="flow-strip">
+            <span class="flow-node">1. context_search</span>
+            <span class="flow-arrow">-&gt;</span>
+            <span class="flow-node">2. memory_add (learning)</span>
+            <span class="flow-arrow">-&gt;</span>
+            <span class="flow-node">3. artifact_put (SHA-256)</span>
+            <span class="flow-arrow">-&gt;</span>
+            <span class="flow-node">4. HITL memory_promote</span>
+          </div>
+          <p class="subtle" style="margin-top: 12px;">
+            Honest note: F1=99.8% / FP=0 reflects deterministic synthetic lookalike markers matching Runbook 06. In live banking traffic, adversaries spoof clean headers and recall drops — treat these deltas as architectural separation over siloed rules, not a production SLA.
+          </p>
+        </div>
+      </div>
+
+      <div class="bento">
+        <div class="bento-head">
+          <div>
+            <h2 class="bento-title">Four Cooperating Agents on One Datapack</h2>
+            <p class="bento-desc">Every agent reads the shared Meko datapack before scoring and logs verbatim reasoning + plan to call_log</p>
+          </div>
+          <span class="badge mono" id="relevance-badge">Relevance >=0.5: —</span>
+        </div>
+        <div id="agent-grid" class="agent-grid"></div>
+      </div>
+    </section>
+
+    <!-- 2. SHARED MEMORY GRAPH -->
+    <section id="panel-memory-map" class="panel">
+      <div class="bento">
+        <div class="bento-head">
+          <div>
+            <h2 class="bento-title">Shared Memory Map (2D PCA Projection)</h2>
+            <p class="bento-desc">Mirrors Meko GET /api/v1/datapacks/:id/memory-map — edges link nearest neighbors at cosine &gt;= 0.32</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <span class="badge mono" id="map-stats">0 nodes · 0 edges</span>
+          </div>
+        </div>
+        <div class="search-bar">
+          <input id="map-query-input" type="text" placeholder="Project query onto memory graph (e.g., AS20473 fp_wd81c2 headless payout)..." />
+          <button id="map-query-btn" class="btn-pill primary">Project Query</button>
+          <button id="map-clear-btn" class="btn-pill">Clear</button>
+        </div>
+        <div class="map-layout">
+          <div class="map-canvas-wrap">
+            <svg id="memory-svg" viewBox="0 0 760 460" class="svg-chart" role="img" aria-label="Shared memory PCA scatter graph"></svg>
+            <div class="map-legend">
+              <span class="legend-item"><span class="dot collective"></span>Collective (promoted_memories + KB chunk)</span>
+              <span class="legend-item"><span class="dot learning"></span>Learning (private candidate)</span>
+              <span class="legend-item"><span class="dot kept"></span>Kept Private (keep_as_memory)</span>
+              <span class="legend-item"><span class="dot query"></span>Projected Search Query</span>
+            </div>
+          </div>
+          <aside class="inspector" id="memory-inspector">
+            <span class="badge mono">Node Inspector</span>
+            <p class="subtle" style="margin:0;">Click any node on the PCA graph to inspect the stored verbatim memory, writer agent, promotion state, and linked metadata.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROMOTION GATE (HITL) -->
+    <section id="panel-promotion-gate" class="panel">
+      <div class="bento">
+        <div class="bento-head">
+          <div>
+            <h2 class="bento-title">Private -&gt; Shared Promotion Gate (HITL)</h2>
+            <p class="bento-desc">No silent auto-promotion. Unverified single-channel hunches stay private; humans approve collective KB promotion or keep private to block memory poisoning.</p>
+          </div>
+          <span class="badge alert" id="prop-summary-badge">0 pending</span>
+        </div>
+        <div id="proposal-list" class="prop-list"></div>
+      </div>
+
+      <div class="bento">
+        <div class="bento-head">
+          <div>
+            <h2 class="bento-title">Immutable HITL Audit Log (hitl_decisions)</h2>
+            <p class="bento-desc">Every human promote / keep / dismiss / teach action paired with the exact Meko tool reply</p>
+          </div>
+        </div>
+        <div id="hitl-log-wrap" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- 4. DECISION TRACES -->
+    <section id="panel-traces" class="panel">
+      <div class="grid-2">
+        <div class="bento">
+          <div class="bento-head">
+            <div>
+              <h2 class="bento-title">MCP Call Log (call_log)</h2>
+              <p class="bento-desc">Click any call to inspect steps, score bands, token math, and call_contents JSON payload</p>
+            </div>
+          </div>
+          <div id="calls-table-wrap" class="table-wrap" style="max-height:520px; overflow:auto;"></div>
+        </div>
+        <div class="bento">
+          <div class="bento-head">
+            <div>
+              <h2 class="bento-title">Trace Inspector (&lt;2 min Audit)</h2>
+              <p class="bento-desc">Full args + reply from call_contents, plus agent conversation reasoning &amp; plan</p>
+            </div>
+          </div>
+          <div id="trace-detail">
+            <p class="subtle">Select a call row on the left or a conversation below.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bento">
+        <div class="bento-head">
+          <div>
+            <h2 class="bento-title">Recent Agent Conversations</h2>
+            <p class="bento-desc">Idempotent 32-hex SHA-256 session IDs with verbatim reasoning and plan per turn</p>
+          </div>
+        </div>
+        <div id="conv-table-wrap" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- 5. CONTEXT GAPS -->
+    <section id="panel-gaps" class="panel">
+      <div class="bento">
+        <div class="bento-head">
+          <div>
+            <h2 class="bento-title">Context Gaps Queue (empty / weak &lt; 0.75)</h2>
+            <p class="bento-desc">Mirrors real Meko questions/question_asks rules — novel zero-day attack TTPs automatically surface when retrieval misses or scores &lt; 0.75</p>
+          </div>
+          <span class="badge alert" id="gaps-badge">0 open</span>
+        </div>
+        <div id="gaps-list" class="prop-list"></div>
+      </div>
+    </section>
+
+    <!-- 6. LIVE SIMULATOR & CLOUD SWITCH -->
+    <section id="panel-simulator" class="panel">
+      <div class="bento">
+        <div class="bento-head">
+          <div>
+            <h2 class="bento-title">Live Cross-Channel Attack &amp; Lookalike Simulator</h2>
+            <p class="bento-desc">Injects a real event through context_search right now and compares Siloed Baseline vs. TrailLock Shared Memory</p>
+          </div>
+        </div>
+        <div class="sim-cards">
+          <button class="sim-btn-card" data-scenario="asn20473_wave2">
+            <span class="badge obsidian">Known Campaign</span>
+            <h4>AS20473 Rotating Proxy Support Ticket</h4>
+            <p>Account acct_0199 submits urgent payout edit matching promoted collective memory.</p>
+          </button>
+          <button class="sim-btn-card" data-scenario="novel_passkey_downgrade">
+            <span class="badge alert">Novel Context Gap</span>
+            <h4>CTAP2 PIN-Bypass Relay (AS51847)</h4>
+            <p>Zero-day TTP absent from initial runbooks — tests empty/weak &lt;0.75 gap surfacing.</p>
+          </button>
+          <button class="sim-btn-card" data-scenario="benign_vip_hotel">
+            <span class="badge mono">False-Positive Trap</span>
+            <h4>VIP Traveling on Hotel Wi-Fi (AS1239)</h4>
+            <p>Impossible travel + foreign ASN on primary device with valid passkey MFA.</p>
+          </button>
+        </div>
+        <div id="sim-result"></div>
+      </div>
+
+      <div class="grid-equal">
+        <div class="bento">
+          <div class="bento-head">
+            <div>
+              <h2 class="bento-title">Switch to Real Meko Cloud (YugabyteDB)</h2>
+              <p class="bento-desc">Zero code edits — toggle environment variables only</p>
+            </div>
+          </div>
+          <pre class="code-box"># 1. Sign up free at https://cloud.mekodata.ai/signup
+# 2. Create API key + datapack, then export:
+export MEKO_MODE=cloud
+export MEKO_MCP_URL=https://cloud.mekodata.ai/mcp
+export MEKO_API_BASE_URL=https://cloud.mekodata.ai/api/v1
+export MEKO_API_KEY="&lt;your-meko-cloud-api-key&gt;"
+export MEKO_DATAPACK_ID="&lt;your-datapack-uuid&gt;"
+npm start
+
+# Note: filters is automatically refused on Cloud mode
+# (matching real Meko api.md#search-filters contract).</pre>
+        </div>
+
+        <div class="bento">
+          <div class="bento-head">
+            <div>
+              <h2 class="bento-title">Authentic Meko MCP Tool Surface (14 tools)</h2>
+              <p class="bento-desc">Names &amp; reply envelopes matched against github.com/yugabyte/meko</p>
+            </div>
+          </div>
+          <div id="mcp-manifest-wrap" class="table-wrap" style="max-height:280px; overflow:auto;"></div>
+        </div>
+      </div>
+
+      <div class="bento">
+        <div class="bento-head">
+          <div>
+            <h2 class="bento-title">YugabyteDB / PostgreSQL Domain DDL (sql/yugabyte_schema.sql)</h2>
+            <p class="bento-desc">Pairs relational account state, events, verdicts, promotion_proposals &amp; hitl_decisions with Meko datapack UUIDs</p>
+          </div>
+        </div>
+        <pre id="schema-box" class="code-box">Loading SQL schema...</pre>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal-backdrop" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="bento-head">
+        <h3 id="modal-title" class="bento-title">Artifact</h3>
+        <button id="modal-close" class="btn-pill">Close</button>
+      </div>
+      <pre id="modal-body" class="code-box"></pre>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

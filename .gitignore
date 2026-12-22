@@ -1,0 +1,8 @@
+node_modules/
+.env
+.env.local
+app/data/*.db
+app/data/*.db-wal
+app/data/*.db-shm
+*.log
+.DS_Store

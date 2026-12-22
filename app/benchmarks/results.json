@@ -1,0 +1,104 @@
+{
+  "generated_at": "2026-12-22T17:39:19.564Z",
+  "harness": "traillock-benchmark-v1",
+  "execution_mode": "local_fidelity_node_sqlite",
+  "disclosure": "Measured deterministically in Local Fidelity Mode (node:sqlite + offline 384-dim hybrid embeddings + exact Meko token_savings formula). No live LLM API fees or Meko Cloud calls were used.",
+  "dataset": {
+    "seed": 20261223,
+    "total_events": 1500,
+    "accounts": 240,
+    "campaigns": 6,
+    "attack_events": 288,
+    "benign_lookalikes": 210,
+    "routine_events": 1002,
+    "initial_kb_chunks": 24
+  },
+  "baseline_silo": {
+    "mode": "baseline_silo",
+    "events_processed": 1500,
+    "tokens_sent_total": 46539600,
+    "tokens_sent_per_event": 31026,
+    "attacks_total": 288,
+    "attacks_blocked": 156,
+    "attacks_flagged_or_blocked": 276,
+    "benign_total": 1212,
+    "benign_lookalikes": 210,
+    "false_positive_blocks": 53,
+    "lookalike_false_positives": 53,
+    "precision_pct": 74.6,
+    "recall_pct": 54.2,
+    "f1_pct": 62.8,
+    "mean_steps_to_block": 3.67,
+    "wave_recall": {
+      "wave_1_pct": 54.2,
+      "wave_2_pct": 54.2,
+      "wave_3_pct": 54.2
+    }
+  },
+  "meko_shared": {
+    "mode": "meko_shared",
+    "datapack_id": "6000660b-29bf-4a86-9318-d95339074ffd",
+    "events_processed": 1500,
+    "context_search_calls": 583,
+    "tokens_sent_total": 2042260,
+    "tokens_sent_per_event": 1362,
+    "meko_search_tokens_sent": 1848400,
+    "meko_search_tokens_if_raw": 18886000,
+    "meko_search_saved_pct": 90.2,
+    "meko_relevance_pct": 74.4,
+    "attacks_total": 288,
+    "attacks_blocked": 287,
+    "attacks_flagged_or_blocked": 288,
+    "benign_total": 1212,
+    "benign_lookalikes": 210,
+    "false_positive_blocks": 0,
+    "lookalike_false_positives": 0,
+    "precision_pct": 100,
+    "recall_pct": 99.7,
+    "f1_pct": 99.8,
+    "mean_steps_to_block": 2.51,
+    "wave_recall": {
+      "wave_1_pct": 99,
+      "wave_2_pct": 100,
+      "wave_3_pct": 100
+    },
+    "context_gaps_flagged": 74,
+    "memories_added": 48,
+    "conversations_created": 571,
+    "artifacts_created": 12,
+    "proposals_queued": 12,
+    "promoted_signatures": 9
+  },
+  "deltas": {
+    "stream_tokens_reduced_pct": 95.6,
+    "stream_tokens_saved_total": 44497340,
+    "meko_context_search_saved_pct": 90.2,
+    "recall_gain_pp": 45.5,
+    "precision_gain_pp": 25.4,
+    "f1_gain_pp": 37,
+    "false_positive_blocks_delta": -53,
+    "false_positive_reduction_pct": 100,
+    "steps_to_block_delta": -1.16,
+    "wave2_recall_gain_pp": 45.8,
+    "wave3_recall_gain_pp": 45.8
+  },
+  "datapack_after": {
+    "memory_count": 39,
+    "learnings_count": 39,
+    "collective_memory_count": 9,
+    "knowledge_chunk_count": 33,
+    "conversation_count": 571,
+    "context_relevance_pct": 74.4,
+    "score_bands": {
+      "high": 600,
+      "mid": 1476,
+      "low": 713
+    },
+    "context_gaps_unique": 72,
+    "context_gaps_open": {
+      "empty": 70,
+      "weak": 2
+    }
+  },
+  "elapsed_ms": 2156
+}

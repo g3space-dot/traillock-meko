@@ -1,0 +1,16 @@
+{
+  "name": "traillock-meko-ato-defense",
+  "version": "1.0.0",
+  "description": "Multi-agent Account Takeover (ATO) defense on Meko Context Engine (Theme 03: Remember the Attacker + Auditability + Token Efficiency).",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "seed": "node scripts/seed_demo.mjs",
+    "benchmark": "node scripts/run_benchmark.mjs",
+    "test": "node --test tests/traillock.test.mjs"
+  }
+}
