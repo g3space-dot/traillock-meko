@@ -21,7 +21,7 @@ export function loadConfig(overrides = {}) {
 
   const databaseUrl = overrides.databaseUrl ?? overrides.yugabyteDatabaseUrl ?? process.env.DATABASE_URL ?? process.env.YUGABYTE_DATABASE_URL ?? '';
 
-  const cloudMcpUrl = overrides.cloudMcpUrl ?? process.env.MEKO_MCP_URL ?? 'https://cloud.mekodata.ai/mcp';
+  const cloudMcpUrl = overrides.cloudMcpUrl ?? process.env.MEKO_MCP_URL ?? 'https://mcp.mekodata.ai/mcp';
   const cloudApiBaseUrl = (
     overrides.cloudApiBaseUrl ?? process.env.MEKO_API_BASE_URL ?? 'https://cloud.mekodata.ai/api/v1'
   ).replace(/\/+$/, '');

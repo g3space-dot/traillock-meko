@@ -194,17 +194,20 @@ export class MekoClient {
 
   async conversationAddMessage(args) {
     if (this.mode === 'local') return this.local.conversationAddMessage(args);
+    const planArr = Array.isArray(args.plan)
+      ? args.plan.map(String)
+      : (args.plan ? [String(args.plan)] : undefined);
     return this.callMcpTool('conversation_add_message', {
       datapack_id: args.datapack_id,
       conversation_id: args.conversation_id,
       agent_id: args.agent_id,
-      messages: [
-        { role: 'user', content: args.input },
-        { role: 'assistant', content: args.output }
-      ],
+      input: String(args.input ?? ''),
+      output: String(args.output ?? ''),
       reasoning: args.reasoning,
-      plan: args.plan,
-      metadata: args.metadata
+      plan: planArr,
+      metadata: typeof args.metadata === 'string'
+        ? args.metadata
+        : (args.metadata ? JSON.stringify(args.metadata) : undefined)
     });
   }
 
@@ -226,8 +229,10 @@ export class MekoClient {
       datapack_id: args.datapack_id,
       conversation_id: args.conversation_id,
       agent_id: args.agent_id,
-      messages: [{ role: args.role || 'user', content: args.text, name: args.actor_id || args.agent_id }],
-      metadata: args.metadata
+      text: String(args.text ?? ''),
+      metadata: typeof args.metadata === 'string'
+        ? args.metadata
+        : (args.metadata ? JSON.stringify(args.metadata) : undefined)
     });
   }
 
